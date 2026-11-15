@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="440" height="300" viewBox="0 0 440 300" role="img" aria-label="Claude Switch in the macOS menu bar: a Use Kiro API switch">
+  <defs>
+    <linearGradient id="wall" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#2e2363"/>
+      <stop offset="0.55" stop-color="#7a3f8f"/>
+      <stop offset="1" stop-color="#d9846f"/>
+    </linearGradient>
+    <linearGradient id="brand" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#d97857"/>
+      <stop offset="1" stop-color="#7338bf"/>
+    </linearGradient>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="150%">
+      <feDropShadow dx="0" dy="8" stdDeviation="10" flood-color="#000" flood-opacity="0.35"/>
+    </filter>
+    <clipPath id="round"><rect width="440" height="300" rx="16"/></clipPath>
+  </defs>
+  <style>
+    .t { font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", Helvetica, Arial, sans-serif; }
+    .knob { animation: knob 6s ease-in-out infinite; }
+    .on   { animation: show 6s ease-in-out infinite; }
+    .off  { animation: hide 6s ease-in-out infinite; }
+    @keyframes knob { 0%, 35% { transform: translateX(0); } 45%, 85% { transform: translateX(16px); } 95%, 100% { transform: translateX(0); } }
+    @keyframes show { 0%, 35% { opacity: 0; } 45%, 85% { opacity: 1; } 95%, 100% { opacity: 0; } }
+    @keyframes hide { 0%, 35% { opacity: 1; } 45%, 85% { opacity: 0; } 95%, 100% { opacity: 1; } }
+    @media (prefers-reduced-motion: reduce) { .knob, .on, .off { animation: none; } }
+  </style>
+
+  <g clip-path="url(#round)">
+    <rect width="440" height="300" fill="url(#wall)"/>
+
+    <!-- menu bar -->
+    <rect width="440" height="26" fill="#ffffff" fill-opacity="0.32"/>
+    <circle cx="18" cy="13" r="5" fill="#fff" fill-opacity="0.95"/>
+    <text x="34" y="17.5" class="t" font-size="12" font-weight="700" fill="#fff">Terminal</text>
+    <text x="96" y="17.5" class="t" font-size="12" fill="#fff">Shell</text>
+    <text x="134" y="17.5" class="t" font-size="12" fill="#fff">Edit</text>
+    <!-- status items -->
+    <rect x="286" y="3" width="26" height="20" rx="5" fill="#ffffff" fill-opacity="0.45"/>
+    <g transform="translate(299 13)">
+      <circle class="off" r="7" fill="none" stroke="#fff" stroke-width="1.6"/>
+      <circle class="on" r="7.5" fill="#fff"/>
+      <text class="off t" y="3.6" text-anchor="middle" font-size="9" font-weight="700" fill="#fff">⇄</text>
+      <text class="on" y="3.6" text-anchor="middle" font-size="9" font-weight="700" fill="#5b2fa0" font-family="-apple-system, Helvetica, Arial, sans-serif">⇄</text>
+    </g>
+    <text x="324" y="17.5" class="t" font-size="12" fill="#fff">⌁</text>
+    <text x="344" y="17.5" class="t" font-size="12" fill="#fff">Thu 13:46</text>
+
+    <!-- dropdown -->
+    <g transform="translate(130 32)" filter="url(#shadow)">
+      <rect width="290" height="220" rx="12" fill="#f6f5f8" fill-opacity="0.97" stroke="#000" stroke-opacity="0.08"/>
+      <rect x="14" y="14" width="32" height="32" rx="8" fill="url(#brand)"/>
+      <text x="30" y="35" text-anchor="middle" class="t" font-size="13" font-weight="800" fill="#fff">&gt;_</text>
+      <text x="56" y="28" class="t" font-size="13.5" font-weight="700" fill="#1d1d1f">Claude Switch</text>
+      <g class="off">
+        <circle cx="60" cy="41" r="3" fill="#a1a1a6"/>
+        <text x="68" y="44.5" class="t" font-size="11" fill="#6e6e73">Normal Claude Code</text>
+      </g>
+      <g class="on">
+        <circle cx="60" cy="41" r="3" fill="#34c759"/>
+        <text x="68" y="44.5" class="t" font-size="11" fill="#6e6e73">Using Kiro API</text>
+      </g>
+      <line x1="14" y1="60" x2="276" y2="60" stroke="#000" stroke-opacity="0.1"/>
+
+      <text x="14" y="86" class="t" font-size="13" font-weight="600" fill="#1d1d1f">Use Kiro API</text>
+      <text class="off t" x="14" y="104" font-size="11" fill="#6e6e73">Claude Code uses your normal account.</text>
+      <text class="on t" x="14" y="104" font-size="11" fill="#6e6e73">New claude sessions in any repo use Kiro.</text>
+      <!-- macOS switch -->
+      <g transform="translate(236 74)">
+        <rect width="40" height="24" rx="12" fill="#e3e3e6"/>
+        <rect class="on" width="40" height="24" rx="12" fill="#34c759"/>
+        <circle class="knob" cx="12" cy="12" r="10" fill="#fff" stroke="#000" stroke-opacity="0.08"/>
+      </g>
+
+      <text x="14" y="134" class="t" font-size="12" fill="#0a66d8">Open Claude in a Folder…</text>
+      <line x1="14" y1="150" x2="276" y2="150" stroke="#000" stroke-opacity="0.1"/>
+      <rect x="14" y="163" width="13" height="13" rx="3.5" fill="#fff" stroke="#000" stroke-opacity="0.25"/>
+      <text x="34" y="174" class="t" font-size="12" fill="#1d1d1f">Launch at login</text>
+      <text x="14" y="202" class="t" font-size="12" fill="#0a66d8">Change API Key</text>
+      <text x="122" y="202" class="t" font-size="12" fill="#0a66d8">Logs</text>
+      <text x="276" y="202" text-anchor="end" class="t" font-size="12" fill="#0a66d8">Quit</text>
+    </g>
+  </g>
+</svg>

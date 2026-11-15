@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="200" viewBox="0 0 900 200" role="img" aria-label="Terminal: running claude, then /status shows the base URL http://127.0.0.1:3456">
+  <style>
+    .m { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 15px; }
+    .ui { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, sans-serif; }
+    /* Typing = a background-coloured cover sliding off the text. 9 s loop. */
+    .type1 { animation: type1 9s infinite; }
+    .type2 { animation: type2 9s infinite; }
+    .line2 { animation: line2 9s infinite; }
+    .out1  { animation: out1 9s infinite; }
+    .out2  { animation: out2 9s infinite; }
+    .cursor { animation: blink 1s steps(1) infinite; }
+    @keyframes type1 { 0%, 4% { transform: translateX(0); animation-timing-function: steps(6, end); } 16%, 97% { transform: translateX(78px); } 100% { transform: translateX(0); } }
+    @keyframes type2 { 0%, 25% { transform: translateX(0); animation-timing-function: steps(7, end); } 34%, 97% { transform: translateX(92px); } 100% { transform: translateX(0); } }
+    @keyframes line2 { 0%, 21% { opacity: 0; } 22%, 97% { opacity: 1; } 100% { opacity: 0; } }
+    @keyframes out1  { 0%, 40% { opacity: 0; } 43%, 97% { opacity: 1; } 100% { opacity: 0; } }
+    @keyframes out2  { 0%, 50% { opacity: 0; } 53%, 97% { opacity: 1; } 100% { opacity: 0; } }
+    @keyframes blink { 0% { opacity: 1; } 50% { opacity: 0; } }
+    @media (prefers-reduced-motion: reduce) {
+      .type1, .type2 { animation: none; transform: translateX(100px); }
+      .line2, .out1, .out2 { animation: none; opacity: 1; }
+      .cursor { animation: none; }
+    }
+  </style>
+
+  <rect width="900" height="200" rx="16" fill="#17131f"/>
+  <path d="M0 16 a16 16 0 0 1 16 -16 h868 a16 16 0 0 1 16 16 v20 h-900 z" fill="#221c2e"/>
+  <circle cx="22" cy="18" r="6" fill="#ff5f57"/>
+  <circle cx="42" cy="18" r="6" fill="#febc2e"/>
+  <circle cx="62" cy="18" r="6" fill="#28c840"/>
+  <text x="450" y="23" text-anchor="middle" class="ui" font-size="12" fill="#8c84a3">any terminal · any repo</text>
+
+  <!-- line 1: prompt + typed "claude" -->
+  <text x="40" y="70" class="m" fill="#b48cf2">my-app</text>
+  <text x="108" y="70" class="m" fill="#8c84a3">$</text>
+  <text x="128" y="70" class="m" fill="#f2eefa">claude</text>
+  <rect class="type1" x="126" y="52" width="80" height="26" fill="#17131f"/>
+
+  <!-- line 2: /status -->
+  <g class="line2">
+    <text x="40" y="98" class="m" fill="#8c84a3">&gt;</text>
+    <text x="58" y="98" class="m" fill="#f2eefa">/status</text>
+    <rect class="type2" x="56" y="80" width="100" height="26" fill="#17131f"/>
+  </g>
+
+  <!-- output -->
+  <g class="out1">
+    <text x="58" y="130" class="m" fill="#8c84a3">Base URL</text>
+    <text x="170" y="130" class="m" fill="#f2eefa">http://127.0.0.1:3456</text>
+  </g>
+  <g class="out2">
+    <text x="58" y="158" class="m" fill="#56d364">✓ Routed through Kiro by Claude Switch</text>
+    <rect class="cursor" x="412" y="145" width="9" height="17" fill="#f2eefa"/>
+  </g>
+</svg>

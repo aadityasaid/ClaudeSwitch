@@ -1,0 +1,42 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- Claude Switch for Windows: tray app (WinForms, .NET Framework 4.8 - built into Windows 10/11). -->
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net48</TargetFramework>
+    <LangVersion>9.0</LangVersion>
+    <AssemblyName>ClaudeSwitch</AssemblyName>
+    <RootNamespace>ClaudeSwitch</RootNamespace>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <Version>2.1.0</Version>
+    <Product>Claude Switch</Product>
+    <AssemblyTitle>Claude Switch</AssemblyTitle>
+    <Description>Switch Claude Code between your normal account and the Kiro API</Description>
+    <Company>Innoctive</Company>
+    <Copyright></Copyright>
+    <DebugType>none</DebugType>
+    <GenerateDocumentationFile>false</GenerateDocumentationFile>
+    <AutoGenerateBindingRedirects>false</AutoGenerateBindingRedirects>
+    <GenerateSupportedRuntime>false</GenerateSupportedRuntime>
+  </PropertyGroup>
+
+  <!-- App icon: build.sh passes -p:IconPath=... (generated from assets/icon.swift). -->
+  <PropertyGroup Condition="'$(IconPath)' != '' And Exists('$(IconPath)')">
+    <ApplicationIcon>$(IconPath)</ApplicationIcon>
+  </PropertyGroup>
+
+  <!-- Only compile src/ (keeps stray build output out of the build). -->
+  <PropertyGroup>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="src\**\*.cs" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Reference Include="System.Windows.Forms" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.Security" />
+  </ItemGroup>
+
+</Project>

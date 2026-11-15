@@ -1,135 +1,158 @@
-# Claude Switch
+<div align="center">
 
-A small macOS menu bar app that switches **Claude Code** between your normal Claude account and a **Kiro API key** — with one click.
+<img src="assets/readme/hero.svg" alt="Claude Switch — one click to run Claude Code on your Kiro API key" width="100%">
 
-- **ON** → every new `claude` session, in any terminal, any repo, or VS Code, runs through Kiro.
-- **OFF** → `claude` is back to your normal Claude account.
+<br>
 
-No `export` commands, no editing shell files.
+[![macOS](https://img.shields.io/badge/macOS-13%2B-111111?logo=apple&logoColor=white)](macos/README.md)
+[![Windows](https://img.shields.io/badge/Windows-10%20%7C%2011-0078D4?logo=windows&logoColor=white)](windows/README.md)
+[![Architectures](https://img.shields.io/badge/arch-x64%20%7C%20ARM64-7338bf)](#download)
+[![No admin](https://img.shields.io/badge/admin-not%20required-2ea44f)](#faq)
+[![Release](https://img.shields.io/github/v/release/aadityasaid/ClaudeSwitch?color=d97857&label=release)](https://github.com/aadityasaid/ClaudeSwitch/releases/latest)
 
----
+**Flip one switch and every new `claude` session — in any terminal, any repo, or VS Code — runs on your Kiro API key.**<br>
+Flip it back and you're on your normal Claude account. No `export` commands, no shell edits.
 
-## Contents
+[**Download**](#download) · [How it works](#how-it-works) · [FAQ](#faq) · [Build from source](#building-from-source)
 
-1. [Requirements](#requirements)
-2. [Install the app](#1-install-the-app)
-3. [First-time setup](#2-first-time-setup)
-4. [Daily use](#3-daily-use)
-5. [How it works](#how-it-works)
-6. [Troubleshooting](#troubleshooting)
-7. [Uninstall](#uninstall)
-8. [For developers: building from source](#for-developers-building-from-source)
+</div>
 
 ---
 
-## Requirements
+## Download
 
-| What | Notes |
-|---|---|
-| macOS 13 (Ventura) or newer | Apple Silicon or Intel |
-| A Kiro API key | Starts with `ksk_…`. Each person uses their **own** key. |
-| Homebrew | Used to install kirocc. The app helps you install it if missing. |
-| Internet connection | For the one-time installs and for Claude itself. |
+<table>
+<tr>
+<td width="50%" align="center" valign="top">
 
-You do **not** need to install anything else by hand — the app's setup screen installs kirocc and Claude Code for you.
+### macOS
 
----
+<img src="assets/readme/macos.svg" alt="Claude Switch in the macOS menu bar" width="100%">
 
-## 1. Install the app
+**Menu bar app** · macOS 13+ · Apple Silicon & Intel
 
-1. Get `Claude-Switch.zip` (AirDrop, Slack, Drive, email…).
-2. Double-click the zip to unzip it.
-3. Drag **`Claude Switch.app`** into your **Applications** folder.
-4. Open it the first time with **right-click → Open → Open**.
+[**⬇ Download `Claude-Switch-macOS.zip`**](https://github.com/aadityasaid/ClaudeSwitch/releases/latest)
 
-   macOS warns you because the app is not from the App Store. If you don't see an **Open** button:
+[macOS guide →](macos/README.md)
 
-   - Try opening it once, then go to **System Settings → Privacy & Security**, scroll down and click **Open Anyway**.
-   - If macOS says the app is **"damaged"**, run this once in Terminal, then open it again:
+</td>
+<td width="50%" align="center" valign="top">
 
-     ```bash
-     xattr -dr com.apple.quarantine "/Applications/Claude Switch.app"
-     ```
+### Windows
 
-5. A **⇄** (two arrows) icon appears in the **top menu bar**. That's the app — it has no Dock icon and no window.
+<img src="assets/readme/windows.svg" alt="Claude Switch in the Windows 11 tray" width="100%">
 
----
+**Tray app** · Windows 10 / 11 · x64 & ARM64
 
-## 2. First-time setup
+[**⬇ Download `ClaudeSwitchSetup.exe`**](https://github.com/aadityasaid/ClaudeSwitch/releases/latest)
 
-Click the **⇄** icon. You'll see a checklist with three steps:
+[Windows guide →](windows/README.md)
 
-### Step 1 — Install kirocc (the Kiro proxy)
+</td>
+</tr>
+</table>
 
-- Click **Install**. It runs `brew install --cask d-kuro/tap/kirocc` in the background (about a minute).
-- If you see **Get Homebrew** instead, Homebrew isn't installed yet:
-  1. Click **Get Homebrew** — a Terminal window opens.
-  2. Follow the prompts (it asks for your Mac password).
-  3. When it says *Done*, come back to the menu and click **Check again**, then **Install**.
-
-### Step 2 — Install Claude Code
-
-- Click **Install** (skip if you already have Claude Code — it will already show a ✓).
-- It runs the official installer: `curl -fsSL https://claude.ai/install.sh | bash`.
-
-### Step 3 — Add your Kiro API key
-
-- Paste your key (`ksk_…`) into the box and click **Save**.
-- The key is saved in your **macOS Keychain**, not in any file. It never leaves your Mac and is never inside the app or the zip.
-
-When all three show ✓, the menu switches to the main screen.
+> [!NOTE]
+> Each person needs their **own** Kiro API key (`ksk_…`). It's stored encrypted on that computer — macOS Keychain or Windows DPAPI — and is never part of the app or the download.
 
 ---
 
-## 3. Daily use
+## Quick start
 
-Click **⇄** in the menu bar:
+<table>
+<tr>
+<th width="50%">🍎 macOS</th>
+<th width="50%">🪟 Windows</th>
+</tr>
+<tr>
+<td valign="top">
 
-| Control | What it does |
-|---|---|
-| **Use Kiro API** (switch) | **ON:** starts the Kiro proxy and points Claude Code at it. **OFF:** stops the proxy and restores normal Claude. |
-| **Open Claude in a Folder…** | Pick a project folder; opens Terminal there and runs `claude`. |
-| **Launch at login** | Starts Claude Switch automatically when you log in (move the app to Applications first). |
-| **Change API Key** | Replace your saved Kiro key. If Kiro is ON, the proxy restarts with the new key. |
-| **Logs** | Opens the log folder (`~/Library/Logs/ClaudeSwitch/`). |
-| **Quit** | Quits the app **and switches Claude Code back to normal**. |
+1. Unzip and drag **Claude Switch** into **Applications**.
+2. Open it once with **right-click → Open**.
+3. Click **⇄** in the menu bar, follow the setup
+   (installs kirocc + Claude Code if needed), paste your key.
+4. Turn on **Use Kiro API**.
 
-The status line under the title shows:
+</td>
+<td valign="top">
 
-- 🟢 **Using Kiro API** — ON and the proxy is running
-- ⚪ **Normal Claude Code** — OFF
+1. Run **ClaudeSwitchSetup.exe**
+   (*More info → Run anyway* if SmartScreen asks).
+2. Click **Install → Finish**.
+3. Click the **⇄** tray icon, install Claude Code if needed, paste your key.
+4. Turn on the **Kiro API** switch.
 
-The menu bar icon is filled in (**⇄** solid) while Kiro is ON.
+</td>
+</tr>
+</table>
 
-### Typical flow
+Then open a **new** terminal anywhere and run `claude` — that's it.
 
-1. Click **⇄** → turn **Use Kiro API** ON.
-2. Open any terminal, `cd` into any repo, run `claude`. It uses Kiro.
-3. Done for the day? Turn it OFF (or just Quit).
+<img src="assets/readme/terminal.svg" alt="Running claude, then /status shows the base URL http://127.0.0.1:3456" width="100%">
 
-> **Important:** a Claude session that is **already open** keeps the setting it started with. After switching ON or OFF, close and reopen your `claude` sessions.
+Run `/status` inside Claude Code to check: with Kiro ON the base URL is `http://127.0.0.1:3456`.
 
-### Checking it's really using Kiro
+---
 
-Inside Claude Code, run `/status`. With Kiro ON you should see the base URL `http://127.0.0.1:3456`.
+## Features
+
+<table>
+<tr>
+<td width="33%" valign="top">
+
+**One switch**<br>
+<sub>Kiro ON / OFF from the menu bar or system tray. Quitting the app always switches back to normal.</sub>
+
+</td>
+<td width="33%" valign="top">
+
+**Works everywhere**<br>
+<sub>Any terminal, any repo, VS Code — Claude Code picks it up from its own settings file.</sub>
+
+</td>
+<td width="33%" valign="top">
+
+**Guided setup**<br>
+<sub>First launch installs the kirocc proxy (bundled on Windows) and Claude Code for you.</sub>
+
+</td>
+</tr>
+<tr>
+<td valign="top">
+
+**Key stays safe**<br>
+<sub>Stored in the macOS Keychain / Windows DPAPI. Only the local proxy ever sees it.</sub>
+
+</td>
+<td valign="top">
+
+**Self-healing**<br>
+<sub>If the proxy stops while ON, it's restarted automatically. State is restored after a reboot.</sub>
+
+</td>
+<td valign="top">
+
+**Careful with your settings**<br>
+<sub>Only two entries are added and removed; everything else is untouched, with a one-time backup.</sub>
+
+</td>
+</tr>
+</table>
 
 ---
 
 ## How it works
 
-```
- claude  ──►  http://127.0.0.1:3456  (kirocc, running locally)  ──►  Kiro API
-              ▲
-              └── set via ~/.claude/settings.json "env" while the switch is ON
-```
+<img src="assets/readme/how-it-works.svg" alt="claude sends requests to kirocc on 127.0.0.1:3456, which forwards them to the Kiro API" width="100%">
 
-**kirocc** is a small local proxy server ([github.com/d-kuro/kirocc](https://github.com/d-kuro/kirocc)) that accepts Claude Code's requests and forwards them to Kiro using your Kiro key.
+[kirocc](https://github.com/d-kuro/kirocc) is a small local proxy that accepts Claude Code's requests and forwards them to Kiro using your Kiro key.
 
-When you turn the switch **ON**, the app:
+When you switch **ON**, the app:
 
-1. Reads your Kiro key from the Keychain.
-2. Starts `kirocc` on port **3456** with `KIRO_API_KEY` set (only the proxy ever sees the real key).
-3. Adds two entries to the `env` section of `~/.claude/settings.json`:
+1. Reads your Kiro key from secure storage.
+2. Starts `kirocc` on port **3456** with `KIRO_API_KEY` set — only the proxy sees the real key.
+3. Adds two entries to the `env` section of Claude Code's user settings
+   (`~/.claude/settings.json` on macOS, `%USERPROFILE%\.claude\settings.json` on Windows):
 
    ```json
    "env": {
@@ -138,118 +161,125 @@ When you turn the switch **ON**, the app:
    }
    ```
 
-   Claude Code reads this file every time it starts, which is why it works in **every** terminal and repo without changing your shell.
+Claude Code reads that file every time it starts, so it works in every terminal and repo.
 
-When you turn it **OFF** (or Quit), the app removes exactly those two entries and stops kirocc. Your other Claude Code settings are never touched.
+When you switch **OFF** (or quit), it removes exactly those two entries and stops kirocc. A one-time backup of your settings is saved as `settings.json.before-claudeswitch`.
 
-Extra safety:
-
-- Before its first change, the app saves a copy of your settings as `~/.claude/settings.json.before-claudeswitch`.
-- If kirocc crashes while the switch is ON, the app restarts it automatically within a few seconds.
-- If port 3456 is already used by a different program, the app tells you instead of overriding it.
-- If kirocc is already running (e.g. you started it by hand), the app reuses it.
-
-### Files the app uses
-
-| Path | Purpose |
-|---|---|
-| Keychain item `ClaudeSwitch` / `kiro-api-key` | Your Kiro API key |
-| `~/.claude/settings.json` | Claude Code settings (only the two `env` entries above) |
-| `~/.claude/settings.json.before-claudeswitch` | One-time backup of your settings |
-| `~/Library/Logs/ClaudeSwitch/` | kirocc and install logs |
-| `~/Library/Application Support/ClaudeSwitch/` | Small helper scripts for opening Terminal |
+|  | macOS | Windows |
+|---|---|---|
+| App | SwiftUI menu bar app | C# WinForms tray app (.NET Framework 4.8, built into Windows) |
+| kirocc | Installed via Homebrew from the setup screen | Bundled (x64 + ARM64), cross-compiled from source |
+| Key storage | Keychain | DPAPI-encrypted file (current user only) |
+| Start at login | *Launch at login* | *Start with Windows* |
+| Installs to | `/Applications` | `%LOCALAPPDATA%\ClaudeSwitch` (no admin) |
+| Uninstall | Quit, delete the app | Settings → Apps → Claude Switch |
 
 ---
 
-## Troubleshooting
+## FAQ
 
-| Problem | Fix |
-|---|---|
-| "Cannot be opened because the developer cannot be verified" | Right-click → Open, or System Settings → Privacy & Security → **Open Anyway**. |
-| "App is damaged" | Run `xattr -dr com.apple.quarantine "/Applications/Claude Switch.app"` |
-| Don't see the ⇄ icon | The menu bar may be full — quit some menu bar apps, or check with `pgrep -fl "Claude Switch"`. |
-| `claude` still uses my normal account | Close and reopen the Claude session. Check the switch is ON (icon filled). Run `/status` in Claude. |
-| "Port 3456 is used by another app" | Quit the program using it, or find it with `lsof -nP -iTCP:3456 -sTCP:LISTEN`. |
-| Errors / no reply from Claude with Kiro ON | Open **Logs** → `kirocc.log`. Often a wrong or expired key: use **Change API Key**. |
-| Install button failed | Check `install-kirocc.log` / `install-claude.log` in **Logs**. |
-| Launch at login didn't work | Move the app to `/Applications` first, then tick it again. |
-| Want to go back to normal right now | Turn the switch OFF, or Quit the app. |
+<details>
+<summary><b>I switched ON but <code>claude</code> still uses my normal account</b></summary>
 
-Run kirocc by hand (for debugging):
+A Claude session that is already open keeps the setting it started with. Close it and run `claude` again in a new terminal. Check with `/status`.
+</details>
+
+<details>
+<summary><b>macOS says the app "can't be opened" / Windows shows "Windows protected your PC"</b></summary>
+
+The apps aren't signed with a paid developer certificate.
+**macOS:** right-click the app → **Open** → **Open** (or System Settings → Privacy & Security → **Open Anyway**).
+**Windows:** click **More info → Run anyway**.
+</details>
+
+<details>
+<summary><b>Where is my Kiro key stored? Is it shared?</b></summary>
+
+Only on your computer: the macOS Keychain, or `%LOCALAPPDATA%\ClaudeSwitch\key.dat` encrypted with Windows DPAPI for your user. It is passed only to the local kirocc process.
+</details>
+
+<details>
+<summary><b>Do I need admin rights?</b></summary>
+
+No. On Windows everything installs per user. On macOS only Homebrew (if you don't have it yet) asks for your password.
+</details>
+
+<details>
+<summary><b>"Port 3456 is used by another app"</b></summary>
+
+Another program is listening on port 3456. Close it and turn the switch on again. If you already run kirocc yourself on that port, Claude Switch simply reuses it.
+</details>
+
+<details>
+<summary><b>How do I uninstall?</b></summary>
+
+**macOS:** menu bar → **Quit** (restores normal Claude), then delete the app.
+**Windows:** Settings → Apps → **Claude Switch** → Uninstall.
+Claude Code itself is not removed. Details in the [macOS](macos/README.md#uninstall) and [Windows](windows/README.md#uninstall) guides.
+</details>
+
+---
+
+## Building from source
+
+Everything builds on a Mac.
 
 ```bash
-KIRO_API_KEY=ksk_... kirocc -port 3456
+brew install go dotnet makensis   # Windows build only (Xcode Command Line Tools needed for both)
+
+./build.sh            # both platforms
+./build.sh mac        # dist/Claude Switch.app + dist/Claude-Switch-macOS.zip
+./build.sh windows    # dist/ClaudeSwitchSetup.exe
 ```
 
----
+| Needs | For |
+|---|---|
+| Xcode Command Line Tools (`xcode-select --install`) | icon, macOS app |
+| Go | Windows — kirocc has no official Windows release, so it's cross-compiled (version set by `KIROCC_VERSION` in `build.sh`) |
+| .NET SDK | Windows — compiles `ClaudeSwitch.exe` |
+| NSIS (`makensis`) | Windows — packages `ClaudeSwitchSetup.exe` |
 
-## Uninstall
-
-1. Click **⇄** → **Quit** (this restores normal Claude Code settings).
-2. Delete `/Applications/Claude Switch.app`.
-3. Optional clean-up:
-
-   ```bash
-   security delete-generic-password -s ClaudeSwitch -a kiro-api-key   # remove saved key
-   rm -rf ~/Library/Logs/ClaudeSwitch ~/Library/"Application Support"/ClaudeSwitch
-   brew uninstall --cask kirocc                                        # remove the proxy
-   ```
-
----
-
-## For developers: building from source
-
-### Project layout
+### Repository layout
 
 ```
 ClaudeSwitch/
-├── README.md              this file
-├── build.sh               builds the .app and the shareable .zip
-├── .gitignore             ignores build outputs (.app, .zip, build/)
-└── src/
-    ├── ClaudeSwitch.swift the whole app (SwiftUI menu bar app)
-    ├── Info.plist         app name, bundle id, version, "menu bar only"
-    └── icon.swift         draws the app icon
+├── README.md                 this page
+├── build.sh                  ./build.sh [mac|windows|all] → dist/
+├── assets/
+│   ├── icon.swift            draws the app icon (.icns and .ico)
+│   └── readme/               animated SVGs used on this page
+├── macos/
+│   ├── README.md             macOS guide
+│   ├── ClaudeSwitch.swift    the menu bar app (SwiftUI)
+│   └── Info.plist            name, bundle id, version
+└── windows/
+    ├── README.md             Windows guide
+    ├── ClaudeSwitch.csproj   the tray app (C# WinForms, .NET Framework 4.8)
+    ├── app.manifest          no admin prompt, DPI aware
+    ├── src/                  app source + src/UI (Windows 11-style controls)
+    └── installer/
+        └── ClaudeSwitch.nsi  NSIS installer → ClaudeSwitchSetup.exe
 ```
 
-`Claude Switch.app` and `Claude-Switch.zip` are **generated** by `build.sh` — don't edit them directly.
-
-### Build
-
-Needs the Xcode Command Line Tools (`xcode-select --install`). Full Xcode is not required.
-
-```bash
-cd ClaudeSwitch
-./build.sh
-```
-
-This produces:
-
-- `Claude Switch.app` — universal binary (Apple Silicon + Intel), ad-hoc signed
-- `Claude-Switch.zip` — the app + this README, ready to share
-
-### Install your build locally
-
-```bash
-osascript -e 'quit app "Claude Switch"'
-rm -rf "/Applications/Claude Switch.app"
-cp -R "Claude Switch.app" /Applications/
-open "/Applications/Claude Switch.app"
-```
+`build/`, `dist/`, `bin/` and `obj/` are generated and git-ignored.
 
 ### Releasing a new version
 
-1. Bump `CFBundleVersion` / `CFBundleShortVersionString` in `src/Info.plist`.
+1. Bump the version — macOS in `macos/Info.plist` (`CFBundleShortVersionString` / `CFBundleVersion`), Windows in `windows/ClaudeSwitch.csproj` (`<Version>`).
 2. Run `./build.sh`.
-3. Share the new `Claude-Switch.zip`. Users replace the old app in Applications; their saved key and settings are kept.
+3. Publish both files as a GitHub Release (the Download buttons above point to the latest release):
 
-### Code overview (`src/ClaudeSwitch.swift`)
+   ```bash
+   gh release create v2.1.0 dist/Claude-Switch-macOS.zip dist/ClaudeSwitchSetup.exe \
+     --title "Claude Switch 2.1.0" --notes "macOS menu bar app and Windows tray app."
+   ```
 
-| Section | Responsibility |
-|---|---|
-| `Keychain` | Save / read the Kiro key via the `security` CLI |
-| `ClaudeSettings` | Add / remove the two `env` entries in `~/.claude/settings.json` |
-| `Server` | Start / stop `kirocc` on port 3456 |
-| `AppModel` | App state, ON/OFF logic, installers, watchdog, launch at login |
-| `MenuView` | The menu bar UI (setup checklist and main screen) |
-| `AppDelegate` | Switches Claude back to normal when the app quits |
+Users install over the old version; their saved key and settings are kept.
+
+---
+
+<div align="center">
+<sub>
+Built on <a href="https://github.com/d-kuro/kirocc">kirocc</a> (Apache-2.0) by d-kuro · Not affiliated with Anthropic or Kiro.
+</sub>
+</div>
