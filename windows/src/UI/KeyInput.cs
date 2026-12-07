@@ -4,13 +4,14 @@ using System.Windows.Forms;
 
 namespace ClaudeSwitch.UI
 {
-    /// <summary>Rounded password box (Windows 11 style: accent underline when focused).</summary>
+    /// <summary>Rounded text box (Windows 11 style: accent underline when focused). Password mode for the API key.</summary>
     sealed class KeyInput : Panel
     {
-        public TextBox Box { get; } = new TextBox { BorderStyle = BorderStyle.None, UseSystemPasswordChar = true };
+        public TextBox Box { get; } = new TextBox { BorderStyle = BorderStyle.None };
 
-        public KeyInput()
+        public KeyInput(bool password = true, string placeholder = "ksk_...")
         {
+            Box.UseSystemPasswordChar = password;
             SetStyle(ControlStyles.UserPaint | ControlStyles.AllPaintingInWmPaint | ControlStyles.OptimizedDoubleBuffer |
                      ControlStyles.ResizeRedraw, true);
             Cursor = Cursors.IBeam;
@@ -18,7 +19,7 @@ namespace ClaudeSwitch.UI
             Controls.Add(Box);
             Box.GotFocus += (s, e) => Invalidate();
             Box.LostFocus += (s, e) => Invalidate();
-            Box.HandleCreated += (s, e) => Native.SetPlaceholder(Box.Handle, "ksk_...");
+            Box.HandleCreated += (s, e) => Native.SetPlaceholder(Box.Handle, placeholder);
             Click += (s, e) => Box.Focus();
             ApplyTheme();
         }

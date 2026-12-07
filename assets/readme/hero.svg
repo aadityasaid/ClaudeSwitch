@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="900" height="300" viewBox="0 0 900 300" role="img" aria-label="Claude Switch - one click to run Claude Code on your Kiro API key">
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="300" viewBox="0 0 900 300" role="img" aria-label="Claude Switch - switch Claude Code between Claude accounts and your Kiro API key">
   <defs>
     <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
       <stop offset="0" stop-color="#140f22"/>
@@ -45,8 +45,8 @@
 
   <!-- Title + tagline -->
   <text x="220" y="138" class="t" font-size="50" font-weight="800" fill="#ffffff">Claude Switch</text>
-  <text x="222" y="176" class="t" font-size="17" fill="#c9c1de">One click to run Claude Code on your Kiro API key.</text>
-  <text x="222" y="214" class="t" font-size="14" fill="#9a90b5">macOS menu bar  ·  Windows tray  ·  no exports, no admin</text>
+  <text x="222" y="176" class="t" font-size="17" fill="#c9c1de">Switch Claude accounts or your Kiro key in one click.</text>
+  <text x="222" y="214" class="t" font-size="14" fill="#9a90b5">v2.0  ·  macOS menu bar  ·  Windows tray  ·  no admin</text>
 
   <!-- Mini switch card -->
   <g transform="translate(660 92)">

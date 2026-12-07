@@ -40,8 +40,10 @@ build_mac() {
   iconutil -c icns "$BUILD/mac/AppIcon.iconset" -o "$app/Contents/Resources/AppIcon.icns"
 
   for arch in arm64 x86_64; do
-    xcrun swiftc -O -swift-version 5 -parse-as-library -target "$arch-apple-macos13.0" \
-      macos/ClaudeSwitch.swift -o "$BUILD/mac/ClaudeSwitch-$arch" 2>&1 | grep -v libswiftCompatibilityPacks || true
+    if ! xcrun swiftc -O -swift-version 5 -parse-as-library -target "$arch-apple-macos13.0" \
+         macos/ClaudeSwitch.swift -o "$BUILD/mac/ClaudeSwitch-$arch" 2> "$BUILD/mac/swiftc-$arch.log"; then
+      grep -v libswiftCompatibilityPacks "$BUILD/mac/swiftc-$arch.log"; echo "macOS build failed"; exit 1
+    fi
   done
   lipo -create "$BUILD/mac/ClaudeSwitch-arm64" "$BUILD/mac/ClaudeSwitch-x86_64" -output "$app/Contents/MacOS/ClaudeSwitch"
   codesign --force --deep -s - "$app"
@@ -99,4 +101,14 @@ case "$TARGET" in
   *) echo "usage: ./build.sh [mac|windows|all]"; exit 1 ;;
 esac
 rm -rf "$BUILD"
+
+# Release folder (e.g. v2.0/) with the shareable builds.
+VERSION=$(sed -n 's:.*<key>CFBundleShortVersionString</key><string>\(.*\)</string>.*:\1:p' macos/Info.plist)
+RELEASE="v$VERSION"
+mkdir -p "$RELEASE"
+for f in "$DIST/Claude-Switch-macOS.zip" "$DIST/ClaudeSwitchSetup.exe"; do
+  [[ -f $f ]] && cp "$f" "$RELEASE/"
+done
+echo "==> $RELEASE/"
+ls -1 "$RELEASE" | sed 's/^/    /'
 echo "Done."

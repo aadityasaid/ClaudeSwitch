@@ -1,5 +1,7 @@
 using System;
+using System.Collections.Generic;
 using System.Drawing;
+using System.Linq;
 using System.IO;
 using System.Reflection;
 using System.Windows.Forms;
@@ -43,6 +45,13 @@ namespace ClaudeSwitch
         readonly Label claudeTitle, claudeSub, keyTitle, keySub, keyNote;
         readonly AccentButton btnInstall, btnSave, btnCancel;
         readonly KeyInput keyInput;
+        // Accounts
+        readonly Label lblAccounts, kiroNote, accountsHint, addTitle, addHint;
+        readonly IconButton btnRefreshUsage, btnAddAccount;
+        readonly Dictionary<string, AccountCard> cards = new Dictionary<string, AccountCard>();
+        readonly Card addCard;
+        readonly KeyInput addInput;
+        readonly AccentButton btnAddConfirm, btnAddCancel;
         // Message + footer
         readonly Banner banner;
         readonly Label lblFooter;
@@ -113,6 +122,32 @@ namespace ClaudeSwitch
             btnCancel.Click += (s, e) => app.CancelEditKey();
             keyNote = Add(stepKey, NewLabel("Encrypted on this PC - only your Windows user can read it.", Theme.Caption, sub: true));
 
+            // --- Accounts
+            lblAccounts = Add(this, NewLabel("Accounts", Theme.BodyStrong));
+            btnRefreshUsage = Add(this, new IconButton("\uE72C", "Refresh usage"));
+            btnRefreshUsage.Click += (s, e) => app.RefreshUsage(force: true);
+            btnAddAccount = Add(this, new IconButton("\uE710", "Add another Claude account"));
+            btnAddAccount.Click += (s, e) => app.StartAdding();
+            kiroNote = Add(this, NewLabel("Kiro is ON, so new sessions use Kiro. Turn it off to use an account.", Theme.Caption, sub: true));
+            kiroNote.TextAlign = ContentAlignment.TopLeft;
+            accountsHint = Add(this, NewLabel("New claude sessions use the active account. Restart sessions that are already open.", Theme.Caption, sub: true));
+            accountsHint.TextAlign = ContentAlignment.TopLeft;
+
+            addCard = Add(this, new Card());
+            addTitle = Add(addCard, NewLabel("New account", Theme.BodyStrong));
+            addInput = Add(addCard, new KeyInput(password: false, placeholder: "Name, e.g. Personal"));
+            addInput.Box.KeyDown += (s, e) =>
+            {
+                if (e.KeyCode == Keys.Enter) { e.SuppressKeyPress = true; ConfirmAdd(); }
+                if (e.KeyCode == Keys.Escape) { e.SuppressKeyPress = true; app.CancelEditing(); }
+            };
+            btnAddConfirm = Add(addCard, new AccentButton("Add & Log in"));
+            btnAddConfirm.Click += (s, e) => ConfirmAdd();
+            btnAddCancel = Add(addCard, new AccentButton("Cancel", primary: false));
+            btnAddCancel.Click += (s, e) => app.CancelEditing();
+            addHint = Add(addCard, NewLabel("A PowerShell window opens Claude's own sign-in. Log in with the other account.", Theme.Caption, sub: true));
+            addHint.TextAlign = ContentAlignment.TopLeft;
+
             // --- Message + footer
             banner = Add(this, new Banner());
             lblFooter = Add(this, NewLabel("v" + Version + "  ·  port " + AppPaths.Port, Theme.Caption, sub: true));
@@ -136,7 +171,7 @@ namespace ClaudeSwitch
             if (app.Busy) pill.Set("Working...", StatusPill.Kind.Working);
             else if (on && app.ServerUp) pill.Set("Kiro ON", StatusPill.Kind.On);
             else if (on) pill.Set("Starting...", StatusPill.Kind.Working);
-            else pill.Set("Normal", StatusPill.Kind.Neutral);
+            else pill.Set(app.ActiveProfileName, StatusPill.Kind.Neutral);
 
             // Main screen
             heroBadge.Set(Theme.GlyphSwitch, false, on ? Theme.Success : Theme.Accent, on ? Theme.SuccessTint : Theme.AccentTint);
@@ -162,8 +197,21 @@ namespace ClaudeSwitch
             bool isError = app.LastError != null || (app.Info == null && !app.HasKirocc);
             banner.Set(message, isError);
 
-            string key = string.Join("|", !app.Ready || editing, editing, app.HasClaude, keyNeeded, on, message, pill.Text);
-            if (key != layoutKey) { layoutKey = key; Relayout(); }
+            // Accounts
+            SyncCards();
+            btnRefreshUsage.Spinning = app.LoadingUsage.Count > 0;
+            btnRefreshUsage.Invalidate();
+            foreach (var c in cards.Values) c.RefreshState();
+
+            string key = string.Join("|", !app.Ready || editing, editing, app.HasClaude, keyNeeded, on, message, pill.Text,
+                app.AddingProfile, app.RenamingId, string.Join(",", app.Profiles.Select(p => p.Id + ":" + cards[p.Id].LayoutKey)));
+            if (key != layoutKey)
+            {
+                layoutKey = key;
+                Relayout();
+                if (app.AddingProfile && !addInput.Box.Focused) { addInput.Box.Text = ""; addInput.Box.Focus(); }
+                if (app.RenamingId != null && cards.TryGetValue(app.RenamingId, out var renaming)) renaming.FocusName();
+            }
         }
 
         public void ClearKey() => keyInput.Box.Text = "";
@@ -277,6 +325,44 @@ namespace ClaudeSwitch
                 y += keyH + S(8);
             }
 
+            // Accounts
+            bool showAccounts = app.HasClaude && !app.EditingKey;
+            foreach (Control c in new Control[] { lblAccounts, btnRefreshUsage, btnAddAccount }) c.Visible = showAccounts;
+            kiroNote.Visible = showAccounts && app.Enabled;
+            accountsHint.Visible = showAccounts && !app.Enabled;
+            addCard.Visible = showAccounts && app.AddingProfile;
+            foreach (var c in cards.Values) c.Visible = showAccounts;
+            if (showAccounts)
+            {
+                y += S(10);
+                btnAddAccount.SetBounds(W - P - S(30), y, S(30), S(30));
+                btnRefreshUsage.SetBounds(btnAddAccount.Left - S(4) - S(30), y, S(30), S(30));
+                btnAddAccount.Enabled = !app.AddingProfile;
+                lblAccounts.SetBounds(P, y, inner - S(70), S(30));
+                y += S(34);
+                if (kiroNote.Visible) { kiroNote.SetBounds(P, y, inner, S(32)); y += S(34); }
+                foreach (var p in app.Profiles)
+                {
+                    var card = cards[p.Id];
+                    int h = card.PreferredHeight;
+                    card.SetBounds(P, y, inner, h);
+                    y += h + S(8);
+                }
+                if (addCard.Visible)
+                {
+                    int h = S(104);
+                    addCard.SetBounds(P, y, inner, h);
+                    addTitle.SetBounds(S(14), S(10), inner - S(28), S(20));
+                    int cancelW = S(68), confirmW = S(104), gap = S(6);
+                    btnAddCancel.SetBounds(inner - S(14) - cancelW, S(36), cancelW, S(32));
+                    btnAddConfirm.SetBounds(btnAddCancel.Left - gap - confirmW, S(36), confirmW, S(32));
+                    addInput.SetBounds(S(14), S(36), btnAddConfirm.Left - gap - S(14), S(32));
+                    addHint.SetBounds(S(14), S(74), inner - S(28), S(26));
+                    y += h + S(8);
+                }
+                if (accountsHint.Visible) { accountsHint.SetBounds(P, y, inner, S(32)); y += S(32); }
+            }
+
             // Banner
             banner.Visible = !string.IsNullOrEmpty(banner.Text);
             if (banner.Visible)
@@ -322,6 +408,7 @@ namespace ClaudeSwitch
             foreach (Control c in parent.Controls)
             {
                 if (c is TextBox) continue;
+                if (c is AccountCard card) { card.BackColor = Theme.Bg; card.RefreshState(); continue; }
                 c.BackColor = parent is Card || parent is KeyInput ? Theme.Surface : Theme.Bg;
                 if (c is Label label) label.ForeColor = Equals(label.Tag, "sub") ? Theme.SubText : Theme.Text;
                 if (c is ListRow) { c.BackColor = Theme.Bg; }
@@ -392,6 +479,28 @@ namespace ClaudeSwitch
         {
             if (disposing) SystemEvents.UserPreferenceChanged -= OnUserPreferenceChanged;
             base.Dispose(disposing);
+        }
+
+        // ================================================================== accounts
+        void ConfirmAdd() => app.ConfirmAdd(addInput.Box.Text);
+
+        /// <summary>Creates / removes account cards to match the profile list.</summary>
+        void SyncCards()
+        {
+            var ids = new HashSet<string>(app.Profiles.Select(p => p.Id));
+            foreach (var gone in cards.Keys.Where(id => !ids.Contains(id)).ToList())
+            {
+                Controls.Remove(cards[gone]);
+                cards[gone].Dispose();
+                cards.Remove(gone);
+            }
+            foreach (var p in app.Profiles)
+            {
+                if (cards.ContainsKey(p.Id)) continue;
+                var card = new AccountCard(app, p.Id) { BackColor = Theme.Bg };
+                cards[p.Id] = card;
+                Controls.Add(card);
+            }
         }
 
         // ================================================================== helpers

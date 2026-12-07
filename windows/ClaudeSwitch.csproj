@@ -8,7 +8,7 @@
     <AssemblyName>ClaudeSwitch</AssemblyName>
     <RootNamespace>ClaudeSwitch</RootNamespace>
     <ApplicationManifest>app.manifest</ApplicationManifest>
-    <Version>2.1.0</Version>
+    <Version>2.0.0</Version>
     <Product>Claude Switch</Product>
     <AssemblyTitle>Claude Switch</AssemblyTitle>
     <Description>Switch Claude Code between your normal account and the Kiro API</Description>

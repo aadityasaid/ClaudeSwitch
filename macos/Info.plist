@@ -5,8 +5,8 @@
   <key>CFBundleName</key><string>Claude Switch</string>
   <key>CFBundleDisplayName</key><string>Claude Switch</string>
   <key>CFBundleIdentifier</key><string>com.innoctive.claudeswitch</string>
-  <key>CFBundleVersion</key><string>2.1</string>
-  <key>CFBundleShortVersionString</key><string>2.1</string>
+  <key>CFBundleVersion</key><string>2.0</string>
+  <key>CFBundleShortVersionString</key><string>2.0</string>
   <key>CFBundlePackageType</key><string>APPL</string>
   <key>CFBundleExecutable</key><string>ClaudeSwitch</string>
   <key>CFBundleIconFile</key><string>AppIcon</string>
